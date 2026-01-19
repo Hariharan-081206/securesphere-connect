@@ -8,72 +8,66 @@
 
 @layer base {
   :root {
-    /* Core Colors - Deep security theme */
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    /* Core Colors - Light Security Theme */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 6%;
 
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 6%;
 
-    --popover: 222 47% 10%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 6%;
 
-    /* Primary - Cyan/Teal security accent */
-    --primary: 187 85% 53%;
-    --primary-foreground: 222 47% 6%;
+    /* Primary - Cryptographic Cyan (High visibility on light) */
+    --primary: 187 100% 35%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Secondary - Muted steel blue */
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    /* Secondary - Steel Blue */
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11.2%;
 
-    --muted: 217 33% 14%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
-    /* Accent - Electric blue highlight */
+    /* Accent - Electric Blue */
     --accent: 199 89% 48%;
-    --accent-foreground: 222 47% 6%;
+    --accent-foreground: 0 0% 100%;
 
     /* Status Colors */
-    --destructive: 0 84% 60%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    
+
     --success: 142 76% 36%;
     --success-foreground: 210 40% 98%;
-    
-    --warning: 38 92% 50%;
-    --warning-foreground: 222 47% 6%;
 
-    --border: 217 33% 20%;
-    --input: 217 33% 17%;
-    --ring: 187 85% 53%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 187 100% 35%;
 
     --radius: 0.75rem;
 
-    /* Sidebar */
-    --sidebar-background: 222 47% 5%;
-    --sidebar-foreground: 215 20% 65%;
-    --sidebar-primary: 187 85% 53%;
-    --sidebar-primary-foreground: 222 47% 6%;
-    --sidebar-accent: 217 33% 12%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 15%;
-    --sidebar-ring: 187 85% 53%;
+    /* Sidebar - Light */
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 215.4 16.3% 46.9%;
+    --sidebar-primary: 187 100% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222 47% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 187 100% 35%;
 
     /* Custom tokens for CyberShield */
-    --gradient-cyber: linear-gradient(135deg, hsl(187 85% 53%) 0%, hsl(199 89% 48%) 100%);
-    --gradient-dark: linear-gradient(180deg, hsl(222 47% 8%) 0%, hsl(222 47% 4%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(222 47% 10%) 0%, hsl(222 47% 7%) 100%);
-    --shadow-glow: 0 0 40px -10px hsl(187 85% 53% / 0.3);
-    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.4);
-    
+    --gradient-cyber: linear-gradient(135deg, hsl(187 100% 35%) 0%, hsl(199 89% 48%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(210 40% 96%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+    --shadow-glow: 0 0 20px -5px hsla(187, 100%, 35%, 0.15);
+    --shadow-card: 0 4px 12px -2px hsl(0 0% 0% / 0.05);
+
     /* Animation tokens */
     --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .dark {
-    /* Dark mode is the default, but keeping for consistency */
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
   }
 }
 
@@ -85,22 +79,26 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, sans-serif;
-    background-image: 
-      radial-gradient(ellipse at 50% 0%, hsl(187 85% 53% / 0.03) 0%, transparent 50%),
-      radial-gradient(ellipse at 100% 100%, hsl(199 89% 48% / 0.02) 0%, transparent 40%);
-    background-attachment: fixed;
+    /* background-image removed for white theme */
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-semibold tracking-tight;
   }
 
-  code, pre {
+  code,
+  pre {
     font-family: 'JetBrains Mono', monospace;
   }
 }
 
 @layer components {
+
   /* Cyber-themed button variants */
   .btn-cyber {
     @apply relative overflow-hidden bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold;
@@ -144,7 +142,7 @@
 
   /* Animated grid background */
   .cyber-grid {
-    background-image: 
+    background-image:
       linear-gradient(hsl(var(--border)/0.3) 1px, transparent 1px),
       linear-gradient(90deg, hsl(var(--border)/0.3) 1px, transparent 1px);
     background-size: 50px 50px;
@@ -152,8 +150,13 @@
   }
 
   @keyframes grid-move {
-    0% { background-position: 0 0; }
-    100% { background-position: 50px 50px; }
+    0% {
+      background-position: 0 0;
+    }
+
+    100% {
+      background-position: 50px 50px;
+    }
   }
 
   /* Pulse animation for security indicator */
@@ -162,8 +165,15 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary)/0.4); }
-    50% { box-shadow: 0 0 20px 5px hsl(var(--primary)/0.2); }
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary)/0.4);
+    }
+
+    50% {
+      box-shadow: 0 0 20px 5px hsl(var(--primary)/0.2);
+    }
   }
 
   /* Chat bubble styles */
@@ -205,8 +215,15 @@
   }
 
   @keyframes fade-in {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .animate-slide-in {
@@ -214,7 +231,14 @@
   }
 
   @keyframes slide-in {
-    from { opacity: 0; transform: translateX(-20px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
 }
