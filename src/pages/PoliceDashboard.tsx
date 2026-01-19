@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { ComplaintDetailsDialog } from '@/components/features/ComplaintDetailsDialog';
 
 const statusIcons = {
   pending: Clock,
@@ -40,6 +41,8 @@ export default function PoliceDashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     const fetchComplaints = async () => {
@@ -260,7 +263,14 @@ export default function PoliceDashboard() {
                                 ))}
                               </SelectContent>
                             </Select>
-                            <Button variant="outline" size="sm">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                setSelectedComplaint(complaint);
+                                setIsDialogOpen(true);
+                              }}
+                            >
                               View Details
                             </Button>
                           </>
@@ -273,6 +283,14 @@ export default function PoliceDashboard() {
             })
           )}
         </div>
+
+        {/* Complaint Details Dialog */}
+        <ComplaintDetailsDialog
+          complaint={selectedComplaint}
+          open={isDialogOpen}
+          onOpenChange={setIsDialogOpen}
+          canEdit={true}
+        />
       </div>
     </DashboardLayout>
   );

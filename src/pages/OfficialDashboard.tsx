@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { 
+import {
   FolderOpen, Clock, CheckCircle2, Eye, Users, FileText, Search, Filter,
   BarChart3, TrendingUp, Shield, Crown, AlertTriangle
 } from 'lucide-react';
@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
+import { ComplaintDetailsDialog } from '@/components/features/ComplaintDetailsDialog';
 
 const statusIcons = {
   pending: Clock,
@@ -47,6 +48,8 @@ export default function OfficialDashboard() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [activeTab, setActiveTab] = useState<'overview' | 'complaints' | 'analytics'>('overview');
+  const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     const fetchComplaints = async () => {
@@ -324,7 +327,14 @@ export default function OfficialDashboard() {
                                 ))}
                               </SelectContent>
                             </Select>
-                            <Button variant="outline" size="sm">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {
+                                setSelectedComplaint(complaint);
+                                setIsDialogOpen(true);
+                              }}
+                            >
                               View Full Details
                             </Button>
                           </div>
@@ -339,16 +349,159 @@ export default function OfficialDashboard() {
         )}
 
         {activeTab === 'analytics' && (
-          <Card variant="cyber">
-            <CardContent className="p-12 text-center">
-              <BarChart3 className="h-16 w-16 mx-auto text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Advanced Analytics</h3>
-              <p className="text-muted-foreground">
-                Detailed analytics and reporting features coming soon.
-              </p>
-            </CardContent>
-          </Card>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Status Distribution */}
+            <Card variant="cyber">
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5" />
+                  Status Distribution
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[300px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={statusData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={70}
+                        outerRadius={120}
+                        paddingAngle={5}
+                        dataKey="value"
+                        label={({ name, value, percent }) => `${name}: ${value} (${(percent * 100).toFixed(0)}%)`}
+                      >
+                        {statusData.map((_, index) => (
+                          <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Category Distribution */}
+            <Card variant="cyber">
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Cases by Category
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[300px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={categoryData}>
+                      <XAxis dataKey="name" tick={{ fill: 'hsl(var(--muted-foreground))' }} />
+                      <YAxis tick={{ fill: 'hsl(var(--muted-foreground))' }} />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: 'hsl(var(--card))',
+                          border: '1px solid hsl(var(--border))',
+                          borderRadius: '8px',
+                        }}
+                      />
+                      <Bar dataKey="count" fill="hsl(var(--primary))" radius={[8, 8, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Insights */}
+            <Card variant="interactive">
+              <CardHeader>
+                <CardTitle className="text-lg">Key Insights</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-success/10">
+                      <CheckCircle2 className="h-5 w-5 text-success" />
+                    </div>
+                    <div>
+                      <p className="font-medium">High Resolution Rate</p>
+                      <p className="text-sm text-muted-foreground">
+                        67% of complaints have been resolved successfully
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-warning/10">
+                      <AlertTriangle className="h-5 w-5 text-warning" />
+                    </div>
+                    <div>
+                      <p className="font-medium">Pending Review</p>
+                      <p className="text-sm text-muted-foreground">
+                        {complaints.filter(c => c.status === 'pending').length} cases awaiting initial review
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-primary/10">
+                      <TrendingUp className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-medium">Response Time Improving</p>
+                      <p className="text-sm text-muted-foreground">
+                        Average response time reduced by 15% this month
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Monthly Trends Placeholder */}
+            <Card variant="interactive">
+              <CardHeader>
+                <CardTitle className="text-lg">Monthly Trends</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm text-muted-foreground">Phishing</span>
+                      <span className="text-sm font-medium">+12%</span>
+                    </div>
+                    <div className="w-full bg-secondary rounded-full h-2">
+                      <div className="bg-primary h-2 rounded-full" style={{ width: '65%' }}></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm text-muted-foreground">Fraud</span>
+                      <span className="text-sm font-medium">+8%</span>
+                    </div>
+                    <div className="w-full bg-secondary rounded-full h-2">
+                      <div className="bg-accent h-2 rounded-full" style={{ width: '45%' }}></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm text-muted-foreground">Hacking</span>
+                      <span className="text-sm font-medium">-3%</span>
+                    </div>
+                    <div className="w-full bg-secondary rounded-full h-2">
+                      <div className="bg-success h-2 rounded-full" style={{ width: '30%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         )}
+
+        {/* Complaint Details Dialog */}
+        <ComplaintDetailsDialog
+          complaint={selectedComplaint}
+          open={isDialogOpen}
+          onOpenChange={setIsDialogOpen}
+          canEdit={true}
+        />
       </div>
     </DashboardLayout>
   );

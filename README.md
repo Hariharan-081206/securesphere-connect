@@ -50,15 +50,51 @@ npm run dev
 - Click on "New codespace" to launch a new Codespace environment.
 - Edit files directly within the Codespace and commit and push your changes once you're done.
 
+## Frontend-Backend Connection
+
+This project includes both a frontend (React + Vite) and a backend (Express.js + MongoDB).
+
+### Quick Start
+
+See [QUICKSTART.md](./QUICKSTART.md) for detailed setup instructions.
+
+**TL;DR:**
+```bash
+# Terminal 1 - Start Backend
+cd backend
+npm install
+npm run dev
+
+# Terminal 2 - Start Frontend
+npm install
+npm run dev
+```
+
+### Documentation
+
+- **[QUICKSTART.md](./QUICKSTART.md)** - Step-by-step guide to start the application
+- **[SETUP_SUMMARY.md](./SETUP_SUMMARY.md)** - Overview of the connection setup
+- **[CONNECTION_GUIDE.md](./CONNECTION_GUIDE.md)** - Detailed API documentation
+- **[src/services/apiIntegrationExample.ts](./src/services/apiIntegrationExample.ts)** - Code examples
+
 ## What technologies are used for this project?
 
 This project is built with:
 
+**Frontend:**
 - Vite
 - TypeScript
 - React
 - shadcn-ui
 - Tailwind CSS
+- TanStack Query (React Query)
+
+**Backend:**
+- Express.js
+- MongoDB (Mongoose)
+- JWT Authentication
+- IPFS (Pinata)
+- Blockchain Integration
 
 ## How can I deploy this project?
 

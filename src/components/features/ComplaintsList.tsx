@@ -9,6 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { ComplaintDetailsDialog } from './ComplaintDetailsDialog';
 
 const statusIcons = {
   pending: Clock,
@@ -31,6 +32,8 @@ export function ComplaintsList() {
   const [complaints, setComplaints] = useState<Complaint[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [accessRequests, setAccessRequests] = useState<any[]>([]);
+  const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -193,7 +196,14 @@ export function ComplaintsList() {
                       {complaint.documents.length} Documents
                     </Badge>
                   )}
-                  <Button variant="ghost" size="sm">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setSelectedComplaint(complaint);
+                      setIsDialogOpen(true);
+                    }}
+                  >
                     View Details
                     <ExternalLink className="h-4 w-4 ml-2" />
                   </Button>
@@ -203,6 +213,13 @@ export function ComplaintsList() {
           </Card>
         );
       })}
+
+      {/* Complaint Details Dialog */}
+      <ComplaintDetailsDialog
+        complaint={selectedComplaint}
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+      />
     </div>
   );
 }
