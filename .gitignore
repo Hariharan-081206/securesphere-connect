@@ -29,3 +29,17 @@ backend/.env.local
 *.njsproj
 *.sln
 *.sw?
+SETUP_SUMMARY.md
+QUICKSTART.md
+CONNECTION_GUIDE.md
+bun.lockb
+BUG_FIXES_SUMMARY.md
+TESTING_CKECKLIST.md
+components.json
+eslint.config.js
+postcss.config.js
+tailwind.config.js
+tsconfig.json
+tsconfig.node.json
+tsconfig.app.json
+vitest.config.ts
