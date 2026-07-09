@@ -129,50 +129,25 @@ Cybercrime reporting in most systems today is a **black box**: a citizen files a
 
 ## 4 User Roles & Access Control
 
+<a name="-user-roles--access-control"></a>
+
 ```mermaid
-flowchart TD
-    subgraph CITIZEN["CITIZEN"]
-        C1["File a complaint"]
-        C2["Upload evidence to IPFS"]
-        C3["Track status in real time"]
-        C4["Approve / deny police access requests"]
-    end
-
-    subgraph POLICE["POLICE / INVESTIGATOR"]
-        P1["View assigned complaints"]
-        P2["Request access to sensitive details"]
-        P3["Update case status"]
-        P4["Log investigation actions on-chain"]
-    end
-
-    subgraph ADMIN["ADMIN"]
-        A1["Oversee all complaints"]
-        A2["Manage user roles"]
-        A3["View analytics dashboard"]
-        A4["Audit blockchain transaction log"]
-    end
-
-    C1 --> P1
-    P2 -->|"Access request"| C4
-    C4 -->|"Approved"| P1
-    P3 --> C3
-    A1 --> P1
-    A1 --> C1
-
-    style CITIZEN fill:#4CAF50,stroke:#fff,color:#fff
-    style POLICE fill:#2196F3,stroke:#fff,color:#fff
-    style ADMIN fill:#9C27B0,stroke:#fff,color:#fff
+stateDiagram-v2
+    [*] --> Citizen
+    Citizen --> Police: Assigned
+    Police --> Citizen: Access request
+    Citizen --> Police: Approved
+    Police --> Admin: Oversight
+    Police --> [*]: Resolved
 ```
+
+That's the exact code from my last message — copy it as-is into your README under the "User Roles & Access Control" heading, in place of the old flowchart block.
 
 | Role | Can Do | Cannot Do |
 |:----:|:-------|:----------|
 | **Citizen** | File complaints, upload evidence, track status, approve/deny access requests | View other citizens' complaints |
 | **Police** | View assigned cases, request access to sensitive fields, update status, add investigation notes | Access sensitive details without citizen approval |
 | **Admin** | Manage users, view platform-wide analytics, audit the transaction log | Alter a complaint or evidence hash once submitted |
-
----
-
-<a name="-complaint-lifecycle"></a>
 
 ## 5 Complaint Lifecycle
 
