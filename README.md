@@ -61,22 +61,22 @@
 
 <a name="-the-problem--why-this-matters"></a>
 
-## The Problem — Why This Matters
+## 1 The Problem — Why This Matters
 
 ```
      ╔══════════════════════════════════════════════════════════════╗
      ║                                                              ║
-     ║   📄 Complaints filed on paper → lost, altered, or ignored  ║
-     ║   🕵️ No way to prove a record wasn't tampered with          ║
-     ║   😶 Victims lose visibility the moment they file            ║
-     ║   🔓 Sensitive personal data exposed to anyone with access   ║
+     ║    Complaints filed on paper → lost, altered, or ignored     ║
+     ║    No way to prove a record wasn't tampered with             ║
+     ║    Victims lose visibility the moment they file              ║
+     ║    Sensitive personal data exposed to anyone with access     ║
      ║                                                              ║
      ║   Existing portals store complaints in a single database.    ║
      ║   A single admin, breach, or bug can alter the record.       ║
      ║                                                              ║
      ║   ❌ There is no cryptographic proof a complaint is genuine. ║
      ║   ❌ Citizens can't see who accessed their case, or when.    ║
-     ║                                                              ║
+     ║                                                               ║
      ║   ✅ CyberShield fixes both problems at once.                ║
      ║                                                              ║
      ╚══════════════════════════════════════════════════════════════╝
@@ -91,7 +91,7 @@ Cybercrime reporting in most systems today is a **black box**: a citizen files a
 
 <a name="-our-approach"></a>
 
-## Our Approach
+## 2 Our Approach
 
 > [!IMPORTANT]
 > **Why blockchain for complaints, not just a database?** A traditional database can be edited by anyone with admin access — silently, and without a trace. CyberShield anchors a cryptographic hash of every complaint and every evidence file on the **Polygon** network. If even one byte changes, the hash changes, and the mismatch is instantly detectable. The complaint record itself stays fast and queryable in MongoDB — the blockchain isn't a database replacement, it's a **notary**.
@@ -106,13 +106,13 @@ Cybercrime reporting in most systems today is a **black box**: a citizen files a
 
 <a name="-core-features"></a>
 
-## Core Features
+## 3 Core Features
 
 <div align="center">
 
 | Feature | What It Delivers |
 |:--|:--|
-| ⛓️ **Blockchain-based tamper-proof complaint verification** | Every complaint gets an immutable hash trail on Polygon — any edit attempt is cryptographically detectable |
+| **Blockchain-based tamper-proof complaint verification** | Every complaint gets an immutable hash trail on Polygon — any edit attempt is cryptographically detectable |
 | **IPFS-based secure evidence storage** | Uploaded evidence (images, documents, screenshots) is stored on IPFS; only the content hash is pinned on-chain |
 | **Citizen-controlled access** | Police must formally **request permission** before viewing sensitive complaint details — the citizen approves or denies |
 | **Real-time complaint status tracking** | Citizens see live status: `Pending` → `Under Review` → `Resolved`, with timestamps |
@@ -126,25 +126,25 @@ Cybercrime reporting in most systems today is a **black box**: a citizen files a
 
 <a name="-user-roles--access-control"></a>
 
-## User Roles & Access Control
+## 4 User Roles & Access Control
 
 ```mermaid
 flowchart TD
-    subgraph CITIZEN["🧑 CITIZEN"]
+    subgraph CITIZEN["CITIZEN"]
         C1["File a complaint"]
         C2["Upload evidence to IPFS"]
         C3["Track status in real time"]
         C4["Approve / deny police access requests"]
     end
 
-    subgraph POLICE["👮 POLICE / INVESTIGATOR"]
+    subgraph POLICE["POLICE / INVESTIGATOR"]
         P1["View assigned complaints"]
         P2["Request access to sensitive details"]
         P3["Update case status"]
         P4["Log investigation actions on-chain"]
     end
 
-    subgraph ADMIN["🛡️ ADMIN"]
+    subgraph ADMIN["ADMIN"]
         A1["Oversee all complaints"]
         A2["Manage user roles"]
         A3["View analytics dashboard"]
@@ -165,36 +165,36 @@ flowchart TD
 
 | Role | Can Do | Cannot Do |
 |:----:|:-------|:----------|
-| 🧑 **Citizen** | File complaints, upload evidence, track status, approve/deny access requests | View other citizens' complaints |
-| 👮 **Police** | View assigned cases, request access to sensitive fields, update status, add investigation notes | Access sensitive details without citizen approval |
-| 🛡️ **Admin** | Manage users, view platform-wide analytics, audit the transaction log | Alter a complaint or evidence hash once submitted |
+| **Citizen** | File complaints, upload evidence, track status, approve/deny access requests | View other citizens' complaints |
+| **Police** | View assigned cases, request access to sensitive fields, update status, add investigation notes | Access sensitive details without citizen approval |
+| **Admin** | Manage users, view platform-wide analytics, audit the transaction log | Alter a complaint or evidence hash once submitted |
 
 ---
 
 <a name="-complaint-lifecycle"></a>
 
-## 🔄 Complaint Lifecycle
+## 5 Complaint Lifecycle
 
 ### Filing a Complaint
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant 🧑 as Citizen
-    participant 🖥️ as CyberShield App
-    participant 📦 as IPFS
-    participant ⛓️ as Polygon Contract
-    participant 🗄️ as MongoDB
+    participant Citizen as Citizen
+    participant App as CyberShield App
+    participant IPFS as IPFS
+    participant Chain as Polygon Contract
+    participant DB as MongoDB
 
-    🧑->>🖥️: Fill complaint form + attach evidence
-    🖥️->>📦: Upload evidence file(s)
-    📦-->>🖥️: Return content hash (CID)
-    🖥️->>⛓️: Submit complaint hash + evidence CID
-    ⛓️-->>🖥️: Return transaction hash (immutable record)
-    🖥️->>🗄️: Store complaint text, metadata, tx hash, CID
-    🖥️-->>🧑: "Complaint filed. Status: Pending"
+    Citizen->>App: Fill complaint form + attach evidence
+    App->>IPFS: Upload evidence file(s)
+    IPFS-->>App: Return content hash (CID)
+    App->>Chain: Submit complaint hash + evidence CID
+    Chain-->>App: Return transaction hash (immutable record)
+    App->>DB: Store complaint text, metadata, tx hash, CID
+    App-->>Citizen: "Complaint filed. Status: Pending"
 
-    Note over ,: The complaint now exists in two places:<br>readable in MongoDB, provably unaltered on Polygon
+    Note over Citizen,DB: The complaint now exists in two places: readable in MongoDB, provably unaltered on Polygon
 ```
 
 ### Status Progression
@@ -217,7 +217,7 @@ stateDiagram-v2
 
 <a name="-blockchain--evidence-layer"></a>
 
-## Blockchain & Evidence Layer
+## 6 Blockchain & Evidence Layer
 
 > [!TIP]
 > The goal isn't to put everything on-chain — that would be slow and expensive. The goal is to put just enough on-chain (a hash) that any tampering with the off-chain data becomes mathematically detectable.
@@ -235,7 +235,7 @@ stateDiagram-v2
 
 <a name="-privacy--citizen-controlled-access"></a>
 
-## Privacy — Citizen-Controlled Access
+## 7 Privacy — Citizen-Controlled Access
 
 > [!WARNING]
 > Traditional complaint systems give any authorized official blanket access to every field of a case the moment it's assigned to them. CyberShield deliberately **does not** do this for sensitive details.
@@ -262,7 +262,7 @@ This keeps the citizen in the loop on **who is looking at their case and when**,
 
 <a name="-tech-stack--architecture"></a>
 
-##  Tech Stack & Architecture
+## 8 Tech Stack & Architecture
 
 ### System Architecture
 
@@ -321,7 +321,7 @@ flowchart TB
 
 <a name="-analytics-dashboard"></a>
 
-## Analytics Dashboard
+## 9 Analytics Dashboard
 
 The Admin console surfaces platform-wide visibility for oversight and reporting:
 
@@ -336,9 +336,9 @@ The Admin console surfaces platform-wide visibility for oversight and reporting:
 
 <a name="-development-roadmap"></a>
 
-## Development Roadmap
+## 10 Development Roadmap
 
-### Built for the Hackathon
+### ✅ Built for the Hackathon
 
 - [x] Citizen complaint filing flow with evidence upload
 - [x] IPFS integration for evidence storage
@@ -349,7 +349,7 @@ The Admin console surfaces platform-wide visibility for oversight and reporting:
 - [x] On-chain transaction verification for complaint integrity
 - [x] Admin analytics dashboard (trends, categories, resolution stats)
 
-### Next Up
+### 🔜 Next Up
 
 - [ ] AI-based complaint categorization & urgency scoring
 - [ ] Anonymous / whistleblower-safe reporting mode
@@ -362,7 +362,7 @@ The Admin console surfaces platform-wide visibility for oversight and reporting:
 
 <a name="-why-cybershield"></a>
 
-## Why CyberShield
+## 11 Why CyberShield
 
 <div align="center">
 
@@ -377,14 +377,14 @@ The Admin console surfaces platform-wide visibility for oversight and reporting:
 
 ---
 
-## Team M4VERICKS
+##  Team M4VERICKS
 
 <div align="center">
 
 | Role | Name |
 |:----:|:----:|
 | Team Lead | Arjun V |
-|Front End|Jaishree M S |
+|Frontend|Jaishree M S|
 |Backend|Hariharan C V|
 |Blockchain|Harish Ram S|
 
