@@ -7,7 +7,7 @@
 
 ![Header](https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:203A43,100:2C5364&height=220&section=header&text=🛡️%20CyberShield&fontSize=64&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Tamper-Proof%20Cybercrime%20Reporting%20on%20Polygon&descSize=18&descAlignY=55&descAlign=50)
 
-### *Every complaint, sealed. Every step, verifiable.*
+
 
 <br>
 
@@ -31,6 +31,7 @@
 **CyberShield** is a **blockchain-based cybercrime complaint management system** that lets citizens report cybercrime securely, gives investigators a tamper-proof trail of evidence and case actions, and puts citizens in control of who can access their sensitive complaint details.
 
 > *Built for ET Gen AI Hackathon 2026 — Team M4VERICKS*
+### [Hackathon Pitch Deck](https://drive.google.com/drive/folders/11d3tDzZKjN2Op-i34Djb64fxSS7TCEnQ?usp=sharing)
 
 </div>
 
@@ -64,22 +65,22 @@
 ## 1 The Problem — Why This Matters
 
 ```
-     ╔══════════════════════════════════════════════════════════════╗
-     ║                                                              ║
-     ║    Complaints filed on paper → lost, altered, or ignored     ║
-     ║    No way to prove a record wasn't tampered with             ║
-     ║    Victims lose visibility the moment they file              ║
-     ║    Sensitive personal data exposed to anyone with access     ║
-     ║                                                              ║
-     ║   Existing portals store complaints in a single database.    ║
-     ║   A single admin, breach, or bug can alter the record.       ║
-     ║                                                              ║
-     ║   ❌ There is no cryptographic proof a complaint is genuine. ║
-     ║   ❌ Citizens can't see who accessed their case, or when.    ║
-     ║                                                               ║
-     ║   ✅ CyberShield fixes both problems at once.                ║
-     ║                                                              ║
-     ╚══════════════════════════════════════════════════════════════╝
+     
+                                                                   
+         Complaints filed on paper → lost, altered, or ignored     
+         No way to prove a record wasn't tampered with             
+         Victims lose visibility the moment they file              
+         Sensitive personal data exposed to anyone with access     
+                                                                   
+        Existing portals store complaints in a single database.    
+        A single admin, breach, or bug can alter the record.       
+                                                                   
+        ❌ There is no cryptographic proof a complaint is genuine. 
+        ❌ Citizens can't see who accessed their case, or when.    
+                                                                   
+        ✅ CyberShield fixes both problems at once.                
+                                                                   
+     
 ```
 
 Cybercrime reporting in most systems today is a **black box**: a citizen files a complaint, and from that point on they have no way to verify that the record hasn't been altered, no visibility into who looked at their case, and no proof that the evidence they submitted is the same evidence being reviewed months later.
