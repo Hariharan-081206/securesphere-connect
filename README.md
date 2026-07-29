@@ -30,7 +30,7 @@
 
 **CyberShield** is a **blockchain-based cybercrime complaint management system** that lets citizens report cybercrime securely, gives investigators a tamper-proof trail of evidence and case actions, and puts citizens in control of who can access their sensitive complaint details.
 
-> *Built for ET Gen AI Hackathon 2026 — Team M4VERICKS*
+> *Built By Team M4VERICKS*
 ### [Hackathon Pitch Deck](https://drive.google.com/drive/folders/11d3tDzZKjN2Op-i34Djb64fxSS7TCEnQ?usp=sharing)
 
 </div>
