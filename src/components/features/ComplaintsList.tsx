@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Complaint, STATUS_LABELS, COMPLAINT_CATEGORIES } from '@/types';
 import { getUserComplaints, respondToAccessRequest, getAccessRequests } from '@/services/blockchainService';
 import { useAuth } from '@/contexts/AuthContext';
-import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ComplaintDetailsDialog } from './ComplaintDetailsDialog';

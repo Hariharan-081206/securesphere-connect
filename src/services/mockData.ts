@@ -1,4 +1,4 @@
-import { User, Complaint, AccessRequest, ChatMessage } from '@/types';
+import { User, Complaint, AccessRequest } from '@/types';
 
 // Mock Users - Replace with actual blockchain/backend authentication
 export const mockUsers: User[] = [

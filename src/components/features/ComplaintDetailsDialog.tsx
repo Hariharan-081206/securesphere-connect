@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  FileText, ExternalLink, Clock, MapPin, User, Hash, Download,
-  Shield, Calendar, AlertCircle, CheckCircle2, Eye, X
+  FileText, ExternalLink, Clock, MapPin, User, Download,
+  Shield, Calendar, AlertCircle, CheckCircle2, Eye
 } from 'lucide-react';
 import {
   Dialog,

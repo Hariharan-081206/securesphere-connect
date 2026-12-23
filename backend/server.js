@@ -3,21 +3,15 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import http from "http";
-//import session from "express-session";
-
 
 // Routes
 import complaintRoutes from "./routes/complientroutes.js";
 import authRoutes from "./routes/authroutes.js";
 import testRoutes from "./routes/testroute.js";
 
-// Models (for passport)
-//import User from "./models/usermodel.js";
-
 const app = express();
 const server = http.createServer(app);
 
-//app.locals.models = { User };
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:8081",
@@ -26,18 +20,6 @@ app.use(
 );
 
 app.use(express.json());
-// app.use(
-//   session({
-//     secret: process.env.SESSION_SECRET || "super_secret_key",
-//     resave: false,
-//     saveUninitialized: false,
-//     cookie: {
-//       httpOnly: true,
-//       secure: false, 
-//       maxAge: 24 * 60 * 60 * 1000,
-//     },
-//   })
-// );
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/test", testRoutes);

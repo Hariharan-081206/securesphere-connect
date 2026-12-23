@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus, FileText, Shield, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ComplaintForm } from '@/components/features/ComplaintForm';
 import { ComplaintsList } from '@/components/features/ComplaintsList';

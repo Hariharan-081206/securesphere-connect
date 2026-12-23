@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
-  FolderOpen, Clock, CheckCircle2, Eye, Users, FileText, Search, Filter,
+  FolderOpen, Clock, CheckCircle2, Eye, FileText, Search, Filter,
   BarChart3, TrendingUp, Shield, Crown, AlertTriangle
 } from 'lucide-react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/contexts/AuthContext';
-import { Complaint, STATUS_LABELS, COMPLAINT_CATEGORIES, ComplaintCategory } from '@/types';
+import { Complaint, STATUS_LABELS, COMPLAINT_CATEGORIES } from '@/types';
 import { getAllComplaints, updateComplaintStatus } from '@/services/blockchainService';
 import { toast } from 'sonner';
 import { format } from 'date-fns';

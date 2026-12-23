@@ -1,55 +1,13 @@
 import crypto from "crypto";
 import Complaint from "../models/Complaint.js";
 import AuditLog from "../models/AuditLog.js";
-// const generateComplaintHash = (data) => {
-//   const payload = {
-//     crimeType: data.crimeType,
-//     description: data.description,
-//     severity: data.severity,
-//     evidenceCID: data.evidenceCID || "",
-//   };
 
-//   return crypto
-//     .createHash("sha256")
-//     .update(JSON.stringify(payload))
-//     .digest("hex");
-// };
 const generateComplaintHash = (data) => {
   return crypto
     .createHash("sha256")
     .update(JSON.stringify(data))
     .digest("hex");
 };
-
-// export const createComplaint = async (req, res) => {
-//   try {
-//     const { crimeType, description, severity, evidenceCID } = req.body;
-
-//     const complaintId = `C-${Date.now()}`;
-//     const immutableData = {
-//       crimeType,
-//       description,
-//       severity,
-//       evidenceCID: evidenceCID || "",
-//     };
-
-//     // Generate hash for data integrity
-//     const complaintHash = generateComplaintHash(immutableData);
-
-//     await Complaint.create({
-//       complaintId,
-//       ...immutableData,
-//       complaintHash,
-//     });
-
-//     res.status(201).json({
-//       message: "Complaint registered successfully",
-//       complaintId,
-//     });
-//   } catch (error) {
-//     res.status(500).json({ error: error.message });
-//   }
-// };
 
 export const createComplaint = async (req, res) => {
   try {
@@ -165,7 +123,6 @@ export async function verifyComplaint(req, res) {
       crimeType: complaint.crimeType,
       description: complaint.description,
       severity: complaint.severity,
-      //evidenceCID: complaint.evidenceCID || ""
     };
 
     // Re-generate hash using the same function

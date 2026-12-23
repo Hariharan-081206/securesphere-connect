@@ -48,10 +48,6 @@ const ComplaintSchema = new mongoose.Schema(
       default: "Registered",
     },
 
-    // evidenceCID: {
-    //   type: String,
-    // },
-
     complaintHash: {
       type: String,
       required: true,

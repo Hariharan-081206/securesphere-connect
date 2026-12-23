@@ -5,7 +5,7 @@
  * Replace the mock implementations with actual blockchain API calls.
  */
 
-import { Complaint, ComplaintDocument, AccessRequest } from '@/types';
+import { Complaint, AccessRequest } from '@/types';
 import { mockComplaints, mockAccessRequests } from './mockData';
 
 // Simulated blockchain delay
@@ -160,34 +160,5 @@ export async function updateComplaintStatus(
   return {
     success: true,
     txHash,
-  };
-}
-
-/**
- * Verify blockchain transaction
- */
-export async function verifyTransaction(txHash: string): Promise<boolean> {
-  await simulateBlockchainDelay();
-  
-  // TODO: Replace with actual blockchain verification
-  // const isValid = await blockchainContract.verifyTransaction(txHash);
-  
-  return true;
-}
-
-/**
- * Get document from blockchain/IPFS
- */
-export async function getDocument(
-  documentHash: string
-): Promise<{ success: boolean; url: string }> {
-  await simulateBlockchainDelay();
-  
-  // TODO: Replace with actual IPFS retrieval
-  // const documentUrl = await ipfs.get(documentHash);
-  
-  return {
-    success: true,
-    url: `https://ipfs.io/ipfs/${documentHash}`,
   };
 }

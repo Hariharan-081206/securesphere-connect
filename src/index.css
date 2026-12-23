@@ -60,10 +60,6 @@
     --sidebar-ring: 187 100% 35%;
 
     /* Custom tokens for CyberShield */
-    --gradient-cyber: linear-gradient(135deg, hsl(187 100% 35%) 0%, hsl(199 89% 48%) 100%);
-    --gradient-dark: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(210 40% 96%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
-    --shadow-glow: 0 0 20px -5px hsla(187, 100%, 35%, 0.15);
     --shadow-card: 0 4px 12px -2px hsl(0 0% 0% / 0.05);
 
     /* Animation tokens */
@@ -79,7 +75,6 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, sans-serif;
-    /* background-image removed for white theme */
   }
 
   h1,
@@ -98,46 +93,10 @@
 }
 
 @layer components {
-
-  /* Cyber-themed button variants */
-  .btn-cyber {
-    @apply relative overflow-hidden bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold;
-    @apply transition-all duration-300 hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.5)];
-  }
-
-  .btn-cyber::before {
-    content: '';
-    @apply absolute inset-0 bg-white/10 translate-x-[-100%] skew-x-12;
-    transition: transform 0.5s var(--transition-smooth);
-  }
-
-  .btn-cyber:hover::before {
-    @apply translate-x-[100%];
-  }
-
   /* Glass card effect */
   .glass-card {
     @apply bg-card/80 backdrop-blur-xl border border-border/50;
     box-shadow: var(--shadow-card);
-  }
-
-  /* Secure input styling */
-  .input-secure {
-    @apply bg-input border-border/50 focus:border-primary focus:ring-2 focus:ring-primary/20;
-    @apply transition-all duration-200;
-  }
-
-  /* Status badges */
-  .badge-pending {
-    @apply bg-warning/20 text-warning border border-warning/30;
-  }
-
-  .badge-approved {
-    @apply bg-success/20 text-success border border-success/30;
-  }
-
-  .badge-rejected {
-    @apply bg-destructive/20 text-destructive border border-destructive/30;
   }
 
   /* Animated grid background */
@@ -223,22 +182,6 @@
     to {
       opacity: 1;
       transform: translateY(0);
-    }
-  }
-
-  .animate-slide-in {
-    animation: slide-in 0.3s var(--transition-smooth) forwards;
-  }
-
-  @keyframes slide-in {
-    from {
-      opacity: 0;
-      transform: translateX(-20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateX(0);
     }
   }
 }
