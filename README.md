@@ -372,7 +372,7 @@ The Admin console surfaces platform-wide visibility for oversight and reporting:
 
 ### *CyberShield — Because a complaint you can't trust isn't evidence.*
 
-<sub>Built by **Team M4VERICKS** for **ET Gen AI Hackathon 2026**</sub>
+<sub>Built by **Team M4VERICKS** </sub>
 
 <br>
 
