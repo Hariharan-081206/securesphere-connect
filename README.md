@@ -11,7 +11,7 @@
 
 <br>
 
-[![ET Gen AI Hackathon](https://img.shields.io/badge/ET_Gen_AI-Hackathon_2026-FF6B35?style=for-the-badge)](#)
+
 [![Team](https://img.shields.io/badge/Team-M4VERICKS-blueviolet?style=for-the-badge&logo=rocket&logoColor=white)](#-team-m4vericks)
 [![Chain](https://img.shields.io/badge/Polygon-Smart_Contracts-8247E5?style=for-the-badge&logo=polygon&logoColor=white)](#-blockchain--evidence-layer)
 [![Storage](https://img.shields.io/badge/IPFS-Evidence_Storage-65C2CB?style=for-the-badge&logo=ipfs&logoColor=white)](#-blockchain--evidence-layer)
